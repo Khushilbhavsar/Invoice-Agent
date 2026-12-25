@@ -8,6 +8,7 @@ from pathlib import Path
 from langgraph.checkpoint.base import BaseCheckpointSaver
 from langgraph.graph import END, START, StateGraph
 from langgraph.types import Command
+from pymongo.errors import PyMongoError
 
 from app.agent.nodes import Nodes, Reader, State, StepFailed
 from app.db import Database
@@ -71,8 +72,9 @@ class InvoiceAgent:
         self, db: Database, reader: Reader, uploads: Path, checkpointer: BaseCheckpointSaver
     ):
         self.db = db
-        self.graph = build_graph(Nodes(db, reader, uploads), checkpointer)
-        self._tasks: set[asyncio.Task] = set()
+        self.nodes = Nodes(db, reader, uploads)
+        self.graph = build_graph(self.nodes, checkpointer)
+        self._tasks: dict[str, asyncio.Task] = {}
         # One invoice is only ever worked on by one request at a time.
         self._locks: defaultdict[str, asyncio.Lock] = defaultdict(asyncio.Lock)
 
@@ -87,7 +89,7 @@ class InvoiceAgent:
     # --- Reading in the background ---
 
     def start(self, invoice_id: str) -> None:
-        self._in_background(self._read(invoice_id, {"invoice_id": invoice_id}))
+        self._in_background(invoice_id, {"invoice_id": invoice_id})
 
     async def retry(self, invoice_id: str) -> None:
         """Continue from the step that failed. Finished steps are not paid for twice."""
@@ -96,9 +98,7 @@ class InvoiceAgent:
                 raise not_found()
             raise AppError(409, "NOT_FAILED", "Only a failed invoice can be retried.")
         saved = await self.graph.aget_state(self._config(invoice_id))
-        self._in_background(
-            self._read(invoice_id, None if saved.next else {"invoice_id": invoice_id})
-        )
+        self._in_background(invoice_id, None if saved.next else {"invoice_id": invoice_id})
 
     async def _read(self, invoice_id: str, graph_input: dict | None) -> None:
         async with self._locks[invoice_id]:
@@ -109,16 +109,32 @@ class InvoiceAgent:
                 pass  # the reason is already saved on the invoice
             except Exception as error:
                 log.error("The agent stopped: %s", type(error).__name__)
-                await self.db.mark_failed(invoice_id, "Something went wrong. Please retry.")
+                await self._give_up(invoice_id)
 
-    def _in_background(self, work) -> None:
-        task = asyncio.create_task(work)
-        self._tasks.add(task)  # keeps the task alive until it finishes
-        task.add_done_callback(self._tasks.discard)
+    async def _give_up(self, invoice_id: str) -> None:
+        """Mark the invoice as failed. Keeps trying, because the database itself may be away."""
+        for wait in (5, 15, 60, None):
+            try:
+                await self.db.mark_failed(invoice_id, "Something went wrong. Please retry.")
+                return
+            except PyMongoError:
+                if wait is None:
+                    log.error("Could not save the failure. A restart will mark it as failed.")
+                    return
+                await asyncio.sleep(wait)
+
+    def _in_background(self, invoice_id: str, graph_input: dict | None) -> None:
+        task = asyncio.create_task(self._read(invoice_id, graph_input))
+        self._tasks[invoice_id] = task  # keeps the task alive until it finishes
+        task.add_done_callback(lambda _: self._tasks.pop(invoice_id, None))
+
+    async def wait_for(self, invoice_id: str) -> None:
+        if task := self._tasks.get(invoice_id):
+            await asyncio.wait([task])
 
     async def wait_until_idle(self) -> None:
         while self._tasks:
-            await asyncio.gather(*self._tasks, return_exceptions=True)
+            await asyncio.wait(list(self._tasks.values()))
 
     # --- Continuing after a person decides ---
 
