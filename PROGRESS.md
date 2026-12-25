@@ -4,10 +4,10 @@
 
 | Phase | State |
 |---|---|
-| 0. Setup | Done, except: Node.js must be updated and `MONGODB_URI` still has `<db_password>` in it |
+| 0. Setup | Done, except: Node.js must be updated to 24 LTS and the web app started once |
 | 1. Checks | Done. 140 tests pass, `ruff` clean |
-| 2. Data and samples | Half done: 12 PDFs, 1 PNG and answer files made and tested (168 tests pass in total). Database code waits for MongoDB |
-| 3. Agent | Not started |
+| 2. Data and samples | Done |
+| 3. Agent | Done with saved results, 212 tests pass. Live Gemini reading being tested |
 | 4. API | Not started |
 | 5. Upload and Review | Not started |
 | 6. Dashboard and History | Not started |
@@ -16,10 +16,8 @@
 
 ## Next step
 
-Blocked on two things only Khushil can do: put the real database password in `.env`, and install
-Node.js 24 LTS. When `npm run check-setup` shows `MongoDB: OK`, write `backend/app/db.py` with its
-indexes and tests, then start Phase 3. Node is needed from Phase 5. After it is updated, run
-`npm ci` here and in `web/`, and start the web app once to finish Phase 0.
+Phase 4 (API). Node.js 24 LTS is needed from Phase 5. After it is updated, run `npm ci` here and in
+`web/`, and start the web app once to finish Phase 0.
 
 ## Decisions
 
@@ -43,6 +41,18 @@ indexes and tests, then start Phase 3. Node is needed from Phase 5. After it is 
 - **The third sample layout prints GST only in the totals**, so that kind of bill is tested too.
 - **`03-photo.png` is an extra file** with its own answer. It is left out when all 12 samples are
   loaded together, because it is the same bill as 03.
+- **Saving an edit is its own graph step (`save_edit`)**, between `human_review` and `check_gst`.
+  LangGraph runs the paused step again from its top, so nothing is saved inside it.
+- **A decision and its audit entry are saved in one MongoDB transaction**, so an approval can never
+  exist without its log. This needs a replica set, which Atlas always is.
+- **The self-check also looks at GSTINs**, because one misread character breaks the check digit.
+- **Samples are not read twice**, because a saved result would be the same again.
+- **An approved copy counts as a duplicate even if it was uploaded later**, so the original cannot
+  be approved as well.
+- **A problem found only at the moment of approval blocks it, even if a reason was typed**, because
+  the person has not seen that problem yet (`NEW_PROBLEMS`).
+- **Retry continues from the step that failed**, so a finished AI reading is not paid for twice.
+- **The AI returns printed text only.** `agent/convert.py` turns it into paise and dates.
 
 ## Problems found
 

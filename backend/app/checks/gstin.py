@@ -49,6 +49,32 @@ STATES = {
 }
 
 
+# Other ways these names are printed on invoices.
+_ALIASES = {
+    "orissa": "21",
+    "pondicherry": "34",
+    "uttaranchal": "05",
+    "chattisgarh": "22",
+    "tamilnadu": "33",
+}
+_NAMES = {name.lower(): code for code, name in STATES.items() if code not in ("25", "28")}
+
+
+def find_state_code(text: str | None) -> str | None:
+    """Read a state printed as "Gujarat (24)", "24-Gujarat" or just "Gujarat"."""
+    if not text:
+        return None
+    for number in re.findall(r"(?<!\d)\d{1,2}(?!\d)", text):
+        if number.zfill(2) in STATES:
+            return number.zfill(2)
+    wanted = re.sub(r"\s+", " ", text.lower().replace("&", "and"))
+    names = _NAMES | _ALIASES
+    # Longest first, so a short name inside a longer one is not picked by mistake.
+    return next(
+        (names[name] for name in sorted(names, key=len, reverse=True) if name in wanted), None
+    )
+
+
 def has_valid_format(gstin: str) -> bool:
     return PATTERN.fullmatch(gstin) is not None and gstin[:2] in STATES
 
