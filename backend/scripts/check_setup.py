@@ -64,6 +64,11 @@ def check_gemini(settings: Settings) -> str | None:
             return f"The model '{settings.gemini_model}' was not found. Check GEMINI_MODEL."
         if status == 429:
             return "The key works, but its free limit is used up for now."
+        if status in (500, 503, 504) or "Timeout" in type(error).__name__:
+            return (
+                f"The key is fine, but Google's '{settings.gemini_model}' is too busy right now. "
+                "Try again later, or set GEMINI_MODEL=gemini-3.6-flash."
+            )
         return f"Gemini failed ({type(error).__name__}, status {status})."
     return None
 

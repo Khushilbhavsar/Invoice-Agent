@@ -4,8 +4,8 @@
 
 | Phase | State |
 |---|---|
-| 0. Setup | Files and packages done. Waiting for Node.js update and `.env` |
-| 1. Checks | Not started |
+| 0. Setup | Done, except: Node.js must be updated and `MONGODB_URI` still has `<db_password>` in it |
+| 1. Checks | Done. 140 tests pass, `ruff` clean |
 | 2. Data and samples | Not started |
 | 3. Agent | Not started |
 | 4. API | Not started |
@@ -29,9 +29,19 @@ web app once, then run `npm run check-setup`.
   docs. It keeps requests on Google's side by default, which is wrong for invoices.
 - **TypeScript 6.0.3, not 7.** `typescript-eslint` does not support 7 yet.
 - **`scripts/python.mjs`** picks the right Python path on Windows, macOS and Linux.
+- **Phases 1 and 2 were started before MongoDB worked**, because the rules and samples do not need it.
+- **Problem messages use the rupee sign**, to match the amounts on the screens.
+- **A lookalike or similar number needs the same financial year**; a missing date is already an error.
+- **Extra safety in `FIELD_UNCLEAR`:** if GST is charged but a line has no rate or taxable value, the
+  tax cannot be checked, so the line gets this warning and never passes silently.
+- **Bills that print GST only in the totals** are supported: the tax rules then check the totals.
+- **Unit prices are whole paise**, as the plan says. A price printed with more than two decimals
+  (Rs 0.125) is rounded, which can cause a false `LINE_TOTAL_MISMATCH`. Listed as a limit.
 
 ## Problems found
 
 - AVG Antivirus on this computer replaces HTTPS certificates with its own, so the pip that came with
   Python 3.11.5 could not download anything. Fixed by upgrading pip inside `backend/.venv` only.
   Certificate checking stayed on.
+- `gemini-3.8-flash` returned 503 "high demand" and time-outs on 25 Dec 2026. The key is fine:
+  `gemini-3.6-flash` and `gemini-3.5-flash-lite` answered.
