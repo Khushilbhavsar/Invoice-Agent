@@ -1,0 +1,50 @@
+{
+  "title": "Wrong GST amount",
+  "file": "06-wrong-tax.pdf",
+  "sha256": "def878e03904f28387404a498ed4f3b40eae90bded58698ca556f13bcddf8ea0",
+  "load_first": null,
+  "expected_problems": [
+    "TAX_MISMATCH"
+  ],
+  "fields": {
+    "supplier": {
+      "name": "Kinnari Foods Pvt Ltd",
+      "gstin": "24AADCK0000C1ZN",
+      "state_code": "24"
+    },
+    "buyer": {
+      "name": "Vrundavan Stores Pvt Ltd",
+      "gstin": "24AAFCV0000E1Z6"
+    },
+    "document_type": "tax_invoice",
+    "invoice_number": "KF-0419",
+    "invoice_date": "2026-10-03",
+    "place_of_supply": "24",
+    "reverse_charge": false,
+    "items": [
+      {
+        "description": "Stainless steel serving tray",
+        "hsn": "7323",
+        "quantity": "20",
+        "unit_price": 50000,
+        "discount": null,
+        "taxable_value": 1000000,
+        "rate": 1800,
+        "cgst": 95000,
+        "sgst": 95000,
+        "igst": null,
+        "cess": null
+      }
+    ],
+    "totals": {
+      "taxable": 1000000,
+      "cgst": 95000,
+      "sgst": 95000,
+      "igst": null,
+      "cess": null,
+      "other_charges": null,
+      "round_off": null,
+      "grand_total": 1190000
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "title": "12% after the rate change",
+  "file": "09-old-rate.pdf",
+  "sha256": "726d15b23dbd8b4a8ed140e6b4fedd9be9a58e549e0525c5dc7a65d2521f5060",
+  "load_first": null,
+  "expected_problems": [
+    "RATE_NOT_STANDARD"
+  ],
+  "fields": {
+    "supplier": {
+      "name": "Sarvodeep Hardware Pvt Ltd",
+      "gstin": "24AAACS0000A1ZM",
+      "state_code": "24"
+    },
+    "buyer": {
+      "name": "Vrundavan Stores Pvt Ltd",
+      "gstin": "24AAFCV0000E1Z6"
+    },
+    "document_type": "tax_invoice",
+    "invoice_number": "SH/25-26/0098",
+    "invoice_date": "2025-10-10",
+    "place_of_supply": "24",
+    "reverse_charge": false,
+    "items": [
+      {
+        "description": "Wooden handle for tools",
+        "hsn": "4417",
+        "quantity": "80",
+        "unit_price": 5500,
+        "discount": null,
+        "taxable_value": 440000,
+        "rate": 1200,
+        "cgst": 26400,
+        "sgst": 26400,
+        "igst": null,
+        "cess": null
+      }
+    ],
+    "totals": {
+      "taxable": 440000,
+      "cgst": 26400,
+      "sgst": 26400,
+      "igst": null,
+      "cess": null,
+      "other_charges": null,
+      "round_off": null,
+      "grand_total": 492800
+    }
+  }
+}

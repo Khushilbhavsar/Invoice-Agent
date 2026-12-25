@@ -1,0 +1,63 @@
+{
+  "title": "Almost the same number as 02",
+  "file": "12-similar-number.pdf",
+  "sha256": "b30001004f6aff8743399b9ae39bb7b36184794c422dd91bb7de4d78b89d7d4e",
+  "load_first": "02-other-state",
+  "expected_problems": [
+    "DUP_SIMILAR_NUMBER"
+  ],
+  "fields": {
+    "supplier": {
+      "name": "Malhar Components Pvt Ltd",
+      "gstin": "27AABCM0000B1ZJ",
+      "state_code": "27"
+    },
+    "buyer": {
+      "name": "Vrundavan Stores Pvt Ltd",
+      "gstin": "24AAFCV0000E1Z6"
+    },
+    "document_type": "tax_invoice",
+    "invoice_number": "MC/2026/118",
+    "invoice_date": "2026-09-05",
+    "place_of_supply": "24",
+    "reverse_charge": false,
+    "items": [
+      {
+        "description": "LED driver module 24 W",
+        "hsn": "8504",
+        "quantity": "25",
+        "unit_price": 31000,
+        "discount": null,
+        "taxable_value": 775000,
+        "rate": 1800,
+        "cgst": null,
+        "sgst": null,
+        "igst": 139500,
+        "cess": null
+      },
+      {
+        "description": "Copper cable 2.5 sq mm, 90 m",
+        "hsn": "8544",
+        "quantity": "6",
+        "unit_price": 184000,
+        "discount": null,
+        "taxable_value": 1104000,
+        "rate": 1800,
+        "cgst": null,
+        "sgst": null,
+        "igst": 198720,
+        "cess": null
+      }
+    ],
+    "totals": {
+      "taxable": 1879000,
+      "cgst": null,
+      "sgst": null,
+      "igst": 338220,
+      "cess": null,
+      "other_charges": null,
+      "round_off": null,
+      "grand_total": 2217220
+    }
+  }
+}

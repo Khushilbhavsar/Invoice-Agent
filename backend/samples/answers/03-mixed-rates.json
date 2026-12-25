@@ -1,0 +1,87 @@
+{
+  "title": "Correct bill, 5% and 18%",
+  "file": "03-mixed-rates.pdf",
+  "sha256": "c220b9c66290f29e1cf03a66ed03da242bb2d467d4d9532b0e3121fa64c6b67d",
+  "load_first": null,
+  "expected_problems": [],
+  "fields": {
+    "supplier": {
+      "name": "Kinnari Foods Pvt Ltd",
+      "gstin": "24AADCK0000C1ZN",
+      "state_code": "24"
+    },
+    "buyer": {
+      "name": "Vrundavan Stores Pvt Ltd",
+      "gstin": "24AAFCV0000E1Z6"
+    },
+    "document_type": "tax_invoice",
+    "invoice_number": "KF-0452",
+    "invoice_date": "2026-10-18",
+    "place_of_supply": "24",
+    "reverse_charge": false,
+    "items": [
+      {
+        "description": "Assam tea leaves 1 kg",
+        "hsn": "0902",
+        "quantity": "20",
+        "unit_price": 38000,
+        "discount": null,
+        "taxable_value": 760000,
+        "rate": 500,
+        "cgst": 19000,
+        "sgst": 19000,
+        "igst": null,
+        "cess": null
+      },
+      {
+        "description": "Roasted cashew 500 g",
+        "hsn": "2008",
+        "quantity": "15",
+        "unit_price": 46500,
+        "discount": null,
+        "taxable_value": 697500,
+        "rate": 500,
+        "cgst": 17438,
+        "sgst": 17438,
+        "igst": null,
+        "cess": null
+      },
+      {
+        "description": "Steel storage container 5 L",
+        "hsn": "7323",
+        "quantity": "10",
+        "unit_price": 54900,
+        "discount": null,
+        "taxable_value": 549000,
+        "rate": 1800,
+        "cgst": 49410,
+        "sgst": 49410,
+        "igst": null,
+        "cess": null
+      },
+      {
+        "description": "Paper carry bag, pack of 100",
+        "hsn": "4819",
+        "quantity": "8",
+        "unit_price": 21000,
+        "discount": null,
+        "taxable_value": 168000,
+        "rate": 500,
+        "cgst": 4200,
+        "sgst": 4200,
+        "igst": null,
+        "cess": null
+      }
+    ],
+    "totals": {
+      "taxable": 2174500,
+      "cgst": 90048,
+      "sgst": 90048,
+      "igst": null,
+      "cess": null,
+      "other_charges": null,
+      "round_off": null,
+      "grand_total": 2354596
+    }
+  }
+}

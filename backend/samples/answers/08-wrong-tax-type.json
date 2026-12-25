@@ -1,0 +1,50 @@
+{
+  "title": "CGST and SGST on an interstate sale",
+  "file": "08-wrong-tax-type.pdf",
+  "sha256": "e98b9efda3b9301e46283b5484081da34bc7c9b959b8a1b6e644e778a8439130",
+  "load_first": null,
+  "expected_problems": [
+    "WRONG_TAX_TYPE"
+  ],
+  "fields": {
+    "supplier": {
+      "name": "Bhoomika Textiles Pvt Ltd",
+      "gstin": "29AAECB0000D1ZJ",
+      "state_code": "29"
+    },
+    "buyer": {
+      "name": "Vrundavan Stores Pvt Ltd",
+      "gstin": "24AAFCV0000E1Z6"
+    },
+    "document_type": "tax_invoice",
+    "invoice_number": "BT/0793",
+    "invoice_date": "2026-09-24",
+    "place_of_supply": "24",
+    "reverse_charge": false,
+    "items": [
+      {
+        "description": "Cotton towel, large",
+        "hsn": "6302",
+        "quantity": "36",
+        "unit_price": 22500,
+        "discount": null,
+        "taxable_value": 810000,
+        "rate": 500,
+        "cgst": null,
+        "sgst": null,
+        "igst": null,
+        "cess": null
+      }
+    ],
+    "totals": {
+      "taxable": 810000,
+      "cgst": 20250,
+      "sgst": 20250,
+      "igst": null,
+      "cess": null,
+      "other_charges": null,
+      "round_off": null,
+      "grand_total": 850500
+    }
+  }
+}

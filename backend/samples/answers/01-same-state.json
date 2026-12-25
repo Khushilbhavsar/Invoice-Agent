@@ -1,0 +1,61 @@
+{
+  "title": "Correct bill, same state",
+  "file": "01-same-state.pdf",
+  "sha256": "e2134b0158efe04a7985b76bb35f26f8a2b6e9ded3bdf5293b6953a782c44bed",
+  "load_first": null,
+  "expected_problems": [],
+  "fields": {
+    "supplier": {
+      "name": "Sarvodeep Hardware Pvt Ltd",
+      "gstin": "24AAACS0000A1ZM",
+      "state_code": "24"
+    },
+    "buyer": {
+      "name": "Vrundavan Stores Pvt Ltd",
+      "gstin": "24AAFCV0000E1Z6"
+    },
+    "document_type": "tax_invoice",
+    "invoice_number": "SH/26-27/0141",
+    "invoice_date": "2026-08-12",
+    "place_of_supply": "24",
+    "reverse_charge": false,
+    "items": [
+      {
+        "description": "Steel shelf bracket 10 inch",
+        "hsn": "7326",
+        "quantity": "40",
+        "unit_price": 8500,
+        "discount": null,
+        "taxable_value": 340000,
+        "rate": 1800,
+        "cgst": 30600,
+        "sgst": 30600,
+        "igst": null,
+        "cess": null
+      },
+      {
+        "description": "Brass door hinge 4 inch",
+        "hsn": "8302",
+        "quantity": "60",
+        "unit_price": 4250,
+        "discount": null,
+        "taxable_value": 255000,
+        "rate": 1800,
+        "cgst": 22950,
+        "sgst": 22950,
+        "igst": null,
+        "cess": null
+      }
+    ],
+    "totals": {
+      "taxable": 595000,
+      "cgst": 53550,
+      "sgst": 53550,
+      "igst": null,
+      "cess": null,
+      "other_charges": null,
+      "round_off": null,
+      "grand_total": 702100
+    }
+  }
+}

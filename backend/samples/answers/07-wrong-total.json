@@ -1,0 +1,63 @@
+{
+  "title": "Grand total does not add up",
+  "file": "07-wrong-total.pdf",
+  "sha256": "7a0c697d5d0555d54cdb2b66a19aa8c41795f63a9537929498f12fc9ef3150ed",
+  "load_first": null,
+  "expected_problems": [
+    "TOTAL_MISMATCH"
+  ],
+  "fields": {
+    "supplier": {
+      "name": "Malhar Components Pvt Ltd",
+      "gstin": "27AABCM0000B1ZJ",
+      "state_code": "27"
+    },
+    "buyer": {
+      "name": "Vrundavan Stores Pvt Ltd",
+      "gstin": "24AAFCV0000E1Z6"
+    },
+    "document_type": "tax_invoice",
+    "invoice_number": "MC-2026-164",
+    "invoice_date": "2026-12-02",
+    "place_of_supply": "24",
+    "reverse_charge": false,
+    "items": [
+      {
+        "description": "Terminal block 12-way",
+        "hsn": "8536",
+        "quantity": "50",
+        "unit_price": 9600,
+        "discount": null,
+        "taxable_value": 480000,
+        "rate": 1800,
+        "cgst": null,
+        "sgst": null,
+        "igst": 86400,
+        "cess": null
+      },
+      {
+        "description": "Panel indicator lamp",
+        "hsn": "8531",
+        "quantity": "30",
+        "unit_price": 7400,
+        "discount": null,
+        "taxable_value": 222000,
+        "rate": 1800,
+        "cgst": null,
+        "sgst": null,
+        "igst": 39960,
+        "cess": null
+      }
+    ],
+    "totals": {
+      "taxable": 702000,
+      "cgst": null,
+      "sgst": null,
+      "igst": 126360,
+      "cess": null,
+      "other_charges": null,
+      "round_off": null,
+      "grand_total": 918360
+    }
+  }
+}

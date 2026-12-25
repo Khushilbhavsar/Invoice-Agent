@@ -1,0 +1,61 @@
+{
+  "title": "Correct bill, rounded total",
+  "file": "04-rounded-total.pdf",
+  "sha256": "325081cb3d398f31a6c47a305d54a39097521098753e33c6cd976f83a5f3d31b",
+  "load_first": null,
+  "expected_problems": [],
+  "fields": {
+    "supplier": {
+      "name": "Bhoomika Textiles Pvt Ltd",
+      "gstin": "29AAECB0000D1ZJ",
+      "state_code": "29"
+    },
+    "buyer": {
+      "name": "Vrundavan Stores Pvt Ltd",
+      "gstin": "24AAFCV0000E1Z6"
+    },
+    "document_type": "tax_invoice",
+    "invoice_number": "BT/0877",
+    "invoice_date": "2026-11-07",
+    "place_of_supply": "24",
+    "reverse_charge": false,
+    "items": [
+      {
+        "description": "Cotton fabric, metres",
+        "hsn": "5208",
+        "quantity": "42.5",
+        "unit_price": 16340,
+        "discount": null,
+        "taxable_value": 694450,
+        "rate": 500,
+        "cgst": null,
+        "sgst": null,
+        "igst": null,
+        "cess": null
+      },
+      {
+        "description": "Bed sheet, double",
+        "hsn": "6302",
+        "quantity": "12",
+        "unit_price": 48725,
+        "discount": null,
+        "taxable_value": 584700,
+        "rate": 500,
+        "cgst": null,
+        "sgst": null,
+        "igst": null,
+        "cess": null
+      }
+    ],
+    "totals": {
+      "taxable": 1279150,
+      "cgst": null,
+      "sgst": null,
+      "igst": 63958,
+      "cess": null,
+      "other_charges": null,
+      "round_off": -8,
+      "grand_total": 1343100
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "title": "No invoice number",
+  "file": "10-no-number.pdf",
+  "sha256": "59feafecd9ab736243a1c10085009de412956955587b7d17d568808e931ae428",
+  "load_first": null,
+  "expected_problems": [
+    "INVOICE_NUMBER_MISSING"
+  ],
+  "fields": {
+    "supplier": {
+      "name": "Bhoomika Textiles Pvt Ltd",
+      "gstin": "29AAECB0000D1ZJ",
+      "state_code": "29"
+    },
+    "buyer": {
+      "name": "Vrundavan Stores Pvt Ltd",
+      "gstin": "24AAFCV0000E1Z6"
+    },
+    "document_type": "tax_invoice",
+    "invoice_number": null,
+    "invoice_date": "2026-11-28",
+    "place_of_supply": "24",
+    "reverse_charge": false,
+    "items": [
+      {
+        "description": "Table linen set",
+        "hsn": "6302",
+        "quantity": "15",
+        "unit_price": 64000,
+        "discount": null,
+        "taxable_value": 960000,
+        "rate": 500,
+        "cgst": null,
+        "sgst": null,
+        "igst": null,
+        "cess": null
+      }
+    ],
+    "totals": {
+      "taxable": 960000,
+      "cgst": null,
+      "sgst": null,
+      "igst": 48000,
+      "cess": null,
+      "other_charges": null,
+      "round_off": null,
+      "grand_total": 1008000
+    }
+  }
+}

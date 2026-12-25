@@ -1,0 +1,50 @@
+{
+  "title": "Wrong supplier GSTIN",
+  "file": "05-bad-gstin.pdf",
+  "sha256": "54d74070fce4a6a30962e681b204e92d8defbfd6ee2dbdaa2f9113064cbdb299",
+  "load_first": null,
+  "expected_problems": [
+    "GSTIN_CHECKSUM"
+  ],
+  "fields": {
+    "supplier": {
+      "name": "Sarvodeep Hardware Pvt Ltd",
+      "gstin": "24AAACS0000A1ZK",
+      "state_code": "24"
+    },
+    "buyer": {
+      "name": "Vrundavan Stores Pvt Ltd",
+      "gstin": "24AAFCV0000E1Z6"
+    },
+    "document_type": "tax_invoice",
+    "invoice_number": "SH/26-27/0186",
+    "invoice_date": "2026-11-21",
+    "place_of_supply": "24",
+    "reverse_charge": false,
+    "items": [
+      {
+        "description": "Adjustable spanner 12 inch",
+        "hsn": "8204",
+        "quantity": "18",
+        "unit_price": 36500,
+        "discount": null,
+        "taxable_value": 657000,
+        "rate": 1800,
+        "cgst": 59130,
+        "sgst": 59130,
+        "igst": null,
+        "cess": null
+      }
+    ],
+    "totals": {
+      "taxable": 657000,
+      "cgst": 59130,
+      "sgst": 59130,
+      "igst": null,
+      "cess": null,
+      "other_charges": null,
+      "round_off": null,
+      "grand_total": 775260
+    }
+  }
+}
