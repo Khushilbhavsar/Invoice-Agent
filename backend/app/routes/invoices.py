@@ -133,14 +133,16 @@ async def get_invoice(invoice_id: InvoiceId, services: ServicesDep) -> InvoiceDe
 def draw_page(data: bytes, mime_type: str, number: int) -> bytes:
     if mime_type == "application/pdf":
         with pdfium_lock:
+            # Everything PDFium made must also be freed inside the lock. Left to Python, that would
+            # happen later, while another thread draws, and it can crash the server.
             document = pdfium.PdfDocument(data)
-            try:
-                page = document[number - 1]
-                # Very large pages are drawn smaller, so they cannot use up the memory.
-                scale = min(2.0, 2400 / max(page.get_size()))
-                image = page.render(scale=scale).to_pil()
-            finally:
-                document.close()
+            page = document[number - 1]
+            # Very large pages are drawn smaller, so they cannot use up the memory.
+            bitmap = page.render(scale=min(2.0, 2400 / max(page.get_size())))
+            image = bitmap.to_pil().copy()
+            bitmap.close()
+            page.close()
+            document.close()
     else:
         image = ImageOps.exif_transpose(Image.open(io.BytesIO(data)))  # turn phone photos upright
         image.thumbnail((2400, 2400))

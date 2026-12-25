@@ -1,5 +1,6 @@
 """Starts the API: connects to MongoDB, builds the agent, and turns errors into clear messages."""
 
+import asyncio
 import logging
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -9,7 +10,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from langgraph.checkpoint.mongodb import MongoDBSaver
 from pymongo import AsyncMongoClient, MongoClient
-from pymongo.errors import PyMongoError
+from pymongo.errors import ConnectionFailure, PyMongoError
 from starlette.exceptions import HTTPException
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
@@ -46,6 +47,20 @@ def _describe_invalid(error: RequestValidationError) -> str:
     return f"This value is not valid: {where}." if where else "This request is not valid."
 
 
+async def _prepare(db: Database, client: MongoClient) -> MongoDBSaver:
+    """First contact with the database. Tries again, so a short network drop does not stop us."""
+    for wait in (1, 3, None):
+        try:
+            await db.create_indexes()
+            await db.fail_interrupted()
+            return MongoDBSaver(client, db.name)
+        except ConnectionFailure:
+            if wait is None:
+                raise
+            log.warning("The database did not answer. Trying again in %s s.", wait)
+            await asyncio.sleep(wait)
+
+
 def create_app(
     settings: Settings, reader: Reader | None = None, uploads: Path | None = None
 ) -> FastAPI:
@@ -63,9 +78,7 @@ def create_app(
                 uri, tz_aware=True, serverSelectionTimeoutMS=CONNECT_TIMEOUT_MS
             ) as client:
                 db = Database(client, settings.mongodb_db)
-                await db.create_indexes()
-                await db.fail_interrupted()
-                checkpointer = MongoDBSaver(saver_client, settings.mongodb_db)
+                checkpointer = await _prepare(db, saver_client)
                 agent = InvoiceAgent(db, reader or GeminiReader(settings), uploads, checkpointer)
                 app.state.services = Services(settings, db, agent, uploads)
                 yield
