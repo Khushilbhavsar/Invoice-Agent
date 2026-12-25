@@ -10,7 +10,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from langgraph.checkpoint.mongodb import MongoDBSaver
 from pymongo import AsyncMongoClient, MongoClient
-from pymongo.errors import ConnectionFailure, PyMongoError
+from pymongo.errors import PyMongoError
 from starlette.exceptions import HTTPException
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
@@ -22,7 +22,7 @@ from app.config import BACKEND_DIR, Settings, get_settings
 from app.db import Database
 from app.errors import AppError
 from app.routes import dashboard, health, invoices, samples
-from app.services import Services
+from app.services import DATABASE_AWAY, Services
 
 log = logging.getLogger("invoice_agent")
 
@@ -31,6 +31,7 @@ ALLOWED_ORIGINS = {
     f"http://{host}:{port}" for host in ("127.0.0.1", "localhost") for port in (5173, 8000)
 }
 CONNECT_TIMEOUT_MS = 5_000
+RECONNECT_WAIT = 5  # seconds
 
 
 def _error(status: int, code: str, message: str) -> JSONResponse:
@@ -45,20 +46,6 @@ def _describe_invalid(error: RequestValidationError) -> str:
     if first["type"] == "string_too_short" and where in ("name", "reason"):
         return "Please enter your name." if where == "name" else "Please write a longer reason."
     return f"This value is not valid: {where}." if where else "This request is not valid."
-
-
-async def _prepare(db: Database, client: MongoClient) -> MongoDBSaver:
-    """First contact with the database. Tries again, so a short network drop does not stop us."""
-    for wait in (1, 3, None):
-        try:
-            await db.create_indexes()
-            await db.fail_interrupted()
-            return MongoDBSaver(client, db.name)
-        except ConnectionFailure:
-            if wait is None:
-                raise
-            log.warning("The database did not answer. Trying again in %s s.", wait)
-            await asyncio.sleep(wait)
 
 
 def create_app(
@@ -78,12 +65,39 @@ def create_app(
                 uri, tz_aware=True, serverSelectionTimeoutMS=CONNECT_TIMEOUT_MS
             ) as client:
                 db = Database(client, settings.mongodb_db)
-                checkpointer = await _prepare(db, saver_client)
-                agent = InvoiceAgent(db, reader or GeminiReader(settings), uploads, checkpointer)
-                app.state.services = Services(settings, db, agent, uploads)
+                first_try_over = asyncio.Event()
+
+                async def connect() -> None:
+                    """Without the database the app still opens and says what is wrong. This keeps
+                    trying, so everything works as soon as the database can be reached."""
+                    while app.state.services is None:
+                        try:
+                            await db.create_indexes()
+                            await db.fail_interrupted()
+                            saver = MongoDBSaver(saver_client, db.name)
+                            agent = InvoiceAgent(
+                                db, reader or GeminiReader(settings), uploads, saver
+                            )
+                            app.state.services = Services(settings, db, agent, uploads)
+                            log.info("Connected to MongoDB.")
+                        except PyMongoError as error:
+                            log.error("%s (%s)", DATABASE_AWAY, type(error).__name__)
+                            first_try_over.set()
+                            await asyncio.sleep(RECONNECT_WAIT)
+                    first_try_over.set()
+
+                connecting = asyncio.create_task(connect())
+                await asyncio.wait(
+                    [connecting, asyncio.create_task(first_try_over.wait())],
+                    return_when=asyncio.FIRST_COMPLETED,
+                )
+                if connecting.done():
+                    connecting.result()  # a mistake in the code must still stop the start
                 yield
+                connecting.cancel()
 
     app = FastAPI(title="Invoice Agent", version="1.0.0", lifespan=lifespan)
+    app.state.services = None  # filled in when the database answers
 
     @app.middleware("http")
     async def guard(request: Request, call_next):

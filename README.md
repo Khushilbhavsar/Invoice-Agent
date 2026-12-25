@@ -125,7 +125,7 @@ node scripts/python.mjs scripts/reset_demo.py --yes
 
 | Command | What it runs |
 |---|---|
-| `npm run test:api` | 254 backend tests. The database tests use `invoice_agent_test` and refuse any name that does not end in `_test` |
+| `npm run test:api` | 257 backend tests. The database tests use `invoice_agent_test` and refuse any name that does not end in `_test` |
 | `npm run test:web` | 35 web tests |
 | `npm --prefix web run e2e` | 7 browser tests in Chrome. These use the app's own database and leave one approved sample in it |
 | `npm run lint:api`, `npm --prefix web run lint` | Code style |
@@ -153,7 +153,7 @@ government portal, GSTR-2B matching, Tally export, and email import.
 ## If something does not work
 
 - **"The database cannot be reached":** your IP address has probably changed. Add it in Atlas under
-  Network Access, then run `npm run check-setup`.
+  Network Access, wait a minute, and press Retry. The app connects by itself.
 - **"The AI service is busy":** wait a few minutes and press Retry. Finished steps are not repeated.
 - **The invoice page does not appear:** press Retry. On one test computer, large replies from
   `127.0.0.1` sometimes stalled, even from a plain Python server without this app.

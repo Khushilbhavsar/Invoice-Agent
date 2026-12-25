@@ -15,6 +15,11 @@ from app.config import Settings
 from app.db import Database
 from app.errors import AppError, not_found
 
+DATABASE_AWAY = (
+    "The database cannot be reached. Your IP address may have changed: open Network Access in "
+    "MongoDB Atlas, add your current IP address, wait a minute, then press Retry."
+)
+
 
 @dataclass
 class Services:
@@ -56,6 +61,8 @@ class Services:
 
 
 def _get_services(request: Request) -> Services:
+    if request.app.state.services is None:
+        raise AppError(503, "DATABASE_UNAVAILABLE", DATABASE_AWAY)
     return request.app.state.services
 
 

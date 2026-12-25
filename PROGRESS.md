@@ -4,11 +4,11 @@
 
 | Phase | State |
 |---|---|
-| 0. Setup | Done, except: Node.js must be updated to 24 LTS and `npm run dev` started once |
+| 0. Setup | Done. Node.js 26.15.1 LTS is installed and `npm run dev` starts |
 | 1. Checks | Done |
 | 2. Data and samples | Done |
 | 3. Agent | Done. Live Gemini reading works, including the second look |
-| 4. API | Done. 254 backend tests pass in total |
+| 4. API | Done. 254 backend tests passed. 3 startup tests were added later |
 | 5. Upload and Review | Done. A sample goes from upload to approval in Chrome |
 | 6. Dashboard and History | Done. Every number and CSV count matches a direct database count |
 | 7. Polish and test | Done. 35 web tests and 7 browser tests pass. `ci.yml` has not run yet |
@@ -16,13 +16,12 @@
 
 ## Next step
 
-1. Update Node.js to 24 LTS, run `npm ci` here and in `web/`, then `npm run dev`.
-2. Run `npm run test:web` and `npm --prefix web run build` with the project's own tools.
+MongoDB Atlas closes the connection from this computer (25/12/2026, evening). The most likely reason is
+a changed IP address. Khushil adds the current one in Atlas under Network Access. Then run the 64
+agent and API tests and the browser tests once more, because the startup code has changed.
 
-**Why this is still open:** this computer has Node.js 20.11.1, and the project's Vite 8 and Vitest 5
-do not start on it. The web app was built, tested and photographed with Vite 6 and Vitest 3 from a
-temporary folder outside the project. TypeScript, ESLint and Playwright did run in their project
-versions. The GitHub Actions file can only be tested after the project is on GitHub.
+With Node.js 26.15.1 and the project's own Vite 8 and Vitest 5, the 35 web tests, lint, types and build
+all pass. The GitHub Actions file can only be tested after the project is on GitHub.
 
 ## Decisions
 
@@ -58,7 +57,8 @@ versions. The GitHub Actions file can only be tested after the project is on Git
   the person has not seen that problem yet (`NEW_PROBLEMS`).
 - **Retry continues from the step that failed**, so a finished AI reading is not paid for twice.
 - **The AI returns printed text only.** `agent/convert.py` turns it into paise and dates.
-- **Startup tries the database three times**, because one short network drop stopped the server once.
+- **The app opens even when the database is away.** It explains the fix and keeps trying to connect,
+  so nobody sees a dead page because their IP address changed.
 - **If the database goes away while an invoice is read, the app keeps trying to mark it as failed**,
   so it does not stay on "Reading" for ever.
 - **`TEST_MONGODB_DB`** can rename the test database, so test files can run at the same time.

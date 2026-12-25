@@ -14,6 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from app import samples
 from app.config import get_settings
 from app.main import create_app
+from app.services import DATABASE_AWAY
 
 COLLECTIONS = ("invoices", "audit_log", "checkpoints", "checkpoint_writes")
 APPROVED = ("01-same-state", "02-other-state", "03-mixed-rates", "04-rounded-total")
@@ -23,6 +24,8 @@ async def main(really: bool) -> None:
     app = create_app(get_settings())
     async with app.router.lifespan_context(app):
         services = app.state.services
+        if services is None:
+            sys.exit("Nothing was changed. " + DATABASE_AWAY)
         db, agent = services.db, services.agent
         own = await db.invoices.count_documents({"source": "live"})
         total = await db.invoices.count_documents({})
