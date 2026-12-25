@@ -4,27 +4,32 @@
 
 | Phase | State |
 |---|---|
-| 0. Setup | Done, except: Node.js must be updated to 24 LTS and the web app started once |
-| 1. Checks | Done. 140 tests pass, `ruff` clean |
+| 0. Setup | Done, except: Node.js must be updated to 24 LTS and `npm run dev` started once |
+| 1. Checks | Done |
 | 2. Data and samples | Done |
-| 3. Agent | Done with saved results, 212 tests pass. Live Gemini reading being tested |
-| 4. API | Not started |
-| 5. Upload and Review | Not started |
-| 6. Dashboard and History | Not started |
-| 7. Polish and test | Not started |
-| 8. Prove and explain | Not started |
+| 3. Agent | Done. Live Gemini reading works, including the second look |
+| 4. API | Done. 254 backend tests pass in total |
+| 5. Upload and Review | Done. A sample goes from upload to approval in Chrome |
+| 6. Dashboard and History | Done. Every number and CSV count matches a direct database count |
+| 7. Polish and test | Done. 35 web tests and 7 browser tests pass. `ci.yml` has not run yet |
+| 8. Prove and explain | Done. See `EVAL.md` |
 
 ## Next step
 
-Phase 4 (API). Node.js 24 LTS is needed from Phase 5. After it is updated, run `npm ci` here and in
-`web/`, and start the web app once to finish Phase 0.
+1. Update Node.js to 24 LTS, run `npm ci` here and in `web/`, then `npm run dev`.
+2. Run `npm run test:web` and `npm --prefix web run build` with the project's own tools.
+
+**Why this is still open:** this computer has Node.js 20.11.1, and the project's Vite 8 and Vitest 5
+do not start on it. The web app was built, tested and photographed with Vite 6 and Vitest 3 from a
+temporary folder outside the project. TypeScript, ESLint and Playwright did run in their project
+versions. The GitHub Actions file can only be tested after the project is on GitHub.
 
 ## Decisions
 
 - **Node.js 22.22.2 or newer is required** (24 LTS recommended). The installed 20.11.1 reached end
   of life on 30 April 2026, and Vite stops with an error on it. Not worked around with old packages.
-- **Default model: `gemini-3.8-flash`.** Google's docs list it as stable, with PDF and image input
-  and structured output.
+- **Default model: `gemini-3.5-flash-lite`.** `gemini-3.8-flash` was the first choice, but it often
+  answered "busy" or too slowly. The lighter model read every test file correctly.
 - **Gemini calls use `interactions.create` with `store=False`.** This is the call in Google's current
   docs. It keeps requests on Google's side by default, which is wrong for invoices.
 - **TypeScript 6.0.3, not 7.** `typescript-eslint` does not support 7 yet.
@@ -53,6 +58,14 @@ Phase 4 (API). Node.js 24 LTS is needed from Phase 5. After it is updated, run `
   the person has not seen that problem yet (`NEW_PROBLEMS`).
 - **Retry continues from the step that failed**, so a finished AI reading is not paid for twice.
 - **The AI returns printed text only.** `agent/convert.py` turns it into paise and dates.
+- **Startup tries the database three times**, because one short network drop stopped the server once.
+- **If the database goes away while an invoice is read, the app keeps trying to mark it as failed**,
+  so it does not stay on "Reading" for ever.
+- **`TEST_MONGODB_DB`** can rename the test database, so test files can run at the same time.
+- **TanStack Query polls once a second** while an invoice is read. Simpler than WebSockets.
+- **Leaving Review with unsaved changes asks first**, and Approve is disabled until they are saved.
+- **CI uses the `mongodb-atlas-local` image**, because transactions need a replica set.
+- **Browser tests use the Chrome that is installed**, so nothing has to be downloaded.
 
 ## Problems found
 
@@ -61,3 +74,7 @@ Phase 4 (API). Node.js 24 LTS is needed from Phase 5. After it is updated, run `
   Certificate checking stayed on.
 - `gemini-3.8-flash` returned 503 "high demand" and time-outs on 25 Dec 2026. The key is fine:
   `gemini-3.6-flash` and `gemini-3.5-flash-lite` answered.
+- Page pictures sometimes stalled for about 20 seconds when many were loaded at once. A plain Python
+  server without this app stalled in the same way (24 of 168 requests), so the cause is on this
+  computer. AVG is suspected, not proven. The viewer now offers Retry after 15 seconds.
+- While looking for that, one real risk was fixed: PDFium objects are now freed inside their lock.

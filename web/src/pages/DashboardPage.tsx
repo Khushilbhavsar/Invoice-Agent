@@ -1,9 +1,8 @@
 import { ChartColumn, FileText, Upload } from "lucide-react";
-import type { ReactNode } from "react";
+import { lazy, Suspense, type ReactNode } from "react";
 import { Link } from "react-router";
 import { useDashboard } from "../api/hooks";
 import type { Dashboard } from "../api/types";
-import { GstChart } from "../components/GstChart";
 import { InvoiceTable } from "../components/InvoiceTable";
 import {
   buttonStyle,
@@ -16,6 +15,11 @@ import {
 } from "../components/ui";
 import { inr, wholeNumber } from "../lib/format";
 import { problemTitle } from "../lib/problems";
+
+// The chart library is large, so it is only loaded when there is something to draw.
+const GstChart = lazy(() =>
+  import("../components/GstChart").then((file) => ({ default: file.GstChart })),
+);
 
 export function DashboardPage() {
   const dashboard = useDashboard();
@@ -82,7 +86,9 @@ function Numbers({ data }: { data: Dashboard }) {
         <Panel title="GST by invoice month" about="Approved invoices only">
           {data.gst_by_month.length > 0 ? (
             <div className="px-5 pb-5">
-              <GstChart months={data.gst_by_month} />
+              <Suspense fallback={<Skeleton className="h-64" />}>
+                <GstChart months={data.gst_by_month} />
+              </Suspense>
             </div>
           ) : (
             <EmptyState icon={ChartColumn} title="No approved invoices yet">
