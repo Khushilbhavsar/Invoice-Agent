@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 450" width="1200" height="450" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="Agent flow: check the file, read it with AI, compare the numbers and read once more if they disagree, check the GST, find duplicates, wait for a person, then save. An edit goes back to the GST check.">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#54666d"/></marker></defs>
+<rect x="1" y="1" width="1198" height="448" rx="14" fill="#f6f8f8" stroke="#c9d4d6" stroke-width="2"/>
+<rect x="40" y="110" width="192" height="92" rx="12" fill="#ffffff" stroke="#0f766e" stroke-width="2"/><text x="136.0" y="152.0" font-size="17" fill="#13232a" font-weight="600" text-anchor="middle">1. Check the file</text><text x="136.0" y="174.0" font-size="14.5" fill="#54666d" font-weight="400" text-anchor="middle">Type, size, pages</text>
+<rect x="272" y="110" width="192" height="92" rx="12" fill="#0f766e" stroke="#0f766e" stroke-width="2"/><text x="368.0" y="152.0" font-size="17" fill="#ffffff" font-weight="600" text-anchor="middle">2. Read it</text><text x="368.0" y="174.0" font-size="14.5" fill="#d5ebe8" font-weight="400" text-anchor="middle">Gemini copies the text</text>
+<rect x="504" y="110" width="192" height="92" rx="12" fill="#ffffff" stroke="#0f766e" stroke-width="2"/><text x="600.0" y="152.0" font-size="17" fill="#13232a" font-weight="600" text-anchor="middle">3. Numbers agree?</text><text x="600.0" y="174.0" font-size="14.5" fill="#54666d" font-weight="400" text-anchor="middle">Compares the amounts</text>
+<rect x="736" y="110" width="192" height="92" rx="12" fill="#ffffff" stroke="#0f766e" stroke-width="2"/><text x="832.0" y="152.0" font-size="17" fill="#13232a" font-weight="600" text-anchor="middle">4. Check the GST</text><text x="832.0" y="174.0" font-size="14.5" fill="#54666d" font-weight="400" text-anchor="middle">Tax, rates, totals</text>
+<rect x="968" y="110" width="192" height="92" rx="12" fill="#ffffff" stroke="#0f766e" stroke-width="2"/><text x="1064.0" y="152.0" font-size="17" fill="#13232a" font-weight="600" text-anchor="middle">5. Find duplicates</text><text x="1064.0" y="174.0" font-size="14.5" fill="#54666d" font-weight="400" text-anchor="middle">Compare with saved bills</text>
+<path d="M234 156H270" fill="none" stroke="#54666d" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M466 156H502" fill="none" stroke="#54666d" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M698 156H734" fill="none" stroke="#54666d" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M930 156H966" fill="none" stroke="#54666d" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="716" y="146" font-size="14" fill="#13232a" font-weight="600" text-anchor="middle">Yes</text>
+<path d="M600 108V66H368V108" fill="none" stroke="#54666d" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="484" y="54" font-size="15" fill="#13232a" font-weight="600" text-anchor="middle">No: read once more</text>
+<path d="M1064 204V298" fill="none" stroke="#54666d" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="968" y="300" width="192" height="100" rx="12" fill="#13232a" stroke="#13232a" stroke-width="2"/><text x="1064.0" y="346.0" font-size="17" fill="#ffffff" font-weight="600" text-anchor="middle">6. Person reviews</text><text x="1064.0" y="368.0" font-size="14.5" fill="#c3ced2" font-weight="400" text-anchor="middle">The agent waits</text>
+<path d="M966 326H832V204" fill="none" stroke="#54666d" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="900" y="314" font-size="15" fill="#13232a" font-weight="600" text-anchor="middle">Edit</text>
+<path d="M966 374H698" fill="none" stroke="#54666d" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="832" y="364" font-size="15" fill="#13232a" font-weight="600" text-anchor="middle">Approve or reject</text>
+<rect x="504" y="328" width="192" height="92" rx="12" fill="#ffffff" stroke="#0f766e" stroke-width="2"/><text x="600.0" y="370.0" font-size="17" fill="#13232a" font-weight="600" text-anchor="middle">7. Save</text><text x="600.0" y="392.0" font-size="14.5" fill="#54666d" font-weight="400" text-anchor="middle">With the audit log</text>
+<rect x="40" y="364" width="20" height="20" rx="5" fill="#0f766e" stroke="#0f766e" stroke-width="2"/>
+<text x="70" y="380" font-size="15" fill="#13232a" font-weight="400" text-anchor="start">AI</text>
+<rect x="118" y="364" width="20" height="20" rx="5" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+<text x="148" y="380" font-size="15" fill="#13232a" font-weight="400" text-anchor="start">Plain code</text>
+<rect x="246" y="364" width="20" height="20" rx="5" fill="#13232a" stroke="#13232a" stroke-width="2"/>
+<text x="276" y="380" font-size="15" fill="#13232a" font-weight="400" text-anchor="start">Person</text>
+</svg>
